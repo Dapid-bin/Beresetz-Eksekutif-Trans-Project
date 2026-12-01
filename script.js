@@ -1,186 +1,283 @@
-// BE TRANS - Logic Full Beli Tiket
+// =====================================================
+// BE TRANS - SCRIPT.JS
+// Booking form, kalkulasi tarif, validasi, dan WhatsApp
+// =====================================================
+
+const NOMOR_WA_ADMIN = "6281949388429";
+
+// Tarif satu arah sesuai daftar tarif dari BE TRANS.
+// Tarif arah sebaliknya belum diasumsikan sama.
+const TARIF = {
+  "Tasikmalaya - Bandung": 250000,
+  "Bandung - Jakarta": 250000,
+  "Bandung - Tangerang": 300000,
+  "Tasikmalaya - Jakarta": 300000,
+  "Tasikmalaya - Tangerang": 350000
+};
 
 const DESKRIPSI = {
-  "Carter / Private Travel": {icon:"🚗", text:"Perjalanan eksklusif untuk keluarga, rombongan, maupun perjalanan pribadi."},
-  "Travel Reguler": {icon:"🚌", text:"Layanan perjalanan dengan jadwal dan rute tertentu."},
-  "Paket Ekspres": {icon:"📦", text:"Pengiriman paket dan barang secara cepat, praktis, dan terpercaya."},
-  "Tour Wisata": {icon:"🏖️", text:"Paket perjalanan wisata untuk keluarga, komunitas, dan rombongan."},
-  "Antar-Jemput Anak Sekolah": {icon:"🎒", text:"Layanan antar-jemput sekolah yang praktis dan terjadwal."},
-  "Transportasi Event & Acara Khusus": {icon:"🎉", text:"Solusi transportasi untuk acara keluarga, gathering, kunjungan kerja, dan kegiatan lainnya."},
-  "Langganan Bulanan": {icon:"📅", text:"Layanan transportasi rutin dengan sistem berlangganan."},
-  "Sewa Kendaraan Harian": {icon:"🔑", text:"Pilihan kendaraan untuk kebutuhan perjalanan harian."}
+  "Carter / Private Travel": "Perjalanan eksklusif untuk keluarga, rombongan, maupun perjalanan pribadi.",
+  "Travel Reguler": "Layanan perjalanan dengan rute dan tarif yang tersedia.",
+  "Paket Ekspres": "Pengiriman paket dan barang secara praktis.",
+  "Tour Wisata": "Paket perjalanan wisata untuk keluarga, komunitas, dan rombongan.",
+  "Antar-Jemput Anak Sekolah": "Layanan antar-jemput sekolah yang praktis dan terjadwal.",
+  "Transportasi Event & Acara Khusus": "Solusi transportasi untuk acara keluarga, gathering, kunjungan kerja, dan kegiatan lainnya.",
+  "Langganan Bulanan": "Layanan transportasi rutin dengan sistem berlangganan.",
+  "Sewa Kendaraan Harian": "Pilihan kendaraan untuk kebutuhan perjalanan harian."
 };
 
-const JADWAL = {
-  "Tasikmalaya - Karangnunggal": ["06:00 WIB","08:00 WIB","10:00 WIB","13:00 WIB","15:00 WIB","17:00 WIB"],
-  "Tasikmalaya - Bandung": ["06:00 WIB","08:00 WIB","10:00 WIB","13:00 WIB","16:00 WIB","19:00 WIB"],
-  "Tasikmalaya - Jakarta": ["06:00 WIB","08:00 WIB","12:00 WIB","16:00 WIB","19:00 WIB"],
-  "Tasikmalaya - Jabodetabek": ["06:00 WIB","08:00 WIB","12:00 WIB","16:00 WIB","19:00 WIB"],
-  "Lainnya / Custom": ["06:00 WIB","08:00 WIB","10:00 WIB","13:00 WIB","16:00 WIB","19:00 WIB"]
-};
+// Helper untuk mengambil elemen berdasarkan ID.
+const $ = (id) => document.getElementById(id);
 
-// Klik Card Layanan -> isi form otomatis + scroll ke form
-function pilihLayanan(nama){
-  document.getElementById('service').value = nama;
-  updateForm();
-  document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+// Format angka menjadi Rupiah.
+function formatRupiah(angka) {
+  return new Intl.NumberFormat("id-ID", {
+    style: "currency",
+    currency: "IDR",
+    maximumFractionDigits: 0
+  }).format(angka);
 }
 
-// Klik tombol Pesan Jadwal -> isi Reguler + rute + jam
-function pesanJadwal(rute, jam){
-  document.getElementById('service').value = 'Travel Reguler';
-  document.getElementById('routeSelect').value = rute;
+// Tombol pada kartu layanan.
+function pilihLayanan(namaLayanan) {
+  const service = $("service");
+  const booking = $("booking");
+
+  if (!service || !booking) return;
+
+  service.value = namaLayanan;
   updateForm();
-  document.getElementById('jadwalReguler').value = jam;
-  document.getElementById('booking').scrollIntoView({behavior:'smooth'});
+  booking.scrollIntoView({ behavior: "smooth" });
 }
 
-// Ganti form sesuai layanan
-function updateForm(){
-  const s = document.getElementById('service').value;
-  const rute = document.getElementById('routeSelect').value;
-  const d = DESKRIPSI[s];
+// Menyesuaikan bagian form dengan layanan yang dipilih.
+function updateForm() {
+  const service = $("service");
+  if (!service) return;
 
-  // Update deskripsi
-  document.getElementById('service-desc-title').innerText = s;
-  document.getElementById('service-desc-text').innerText = d.text;
-  document.querySelector('#service-desc-box span').innerText = d.icon;
+  const jenisLayanan = service.value;
+  const isReguler = jenisLayanan === "Travel Reguler";
+  const isPaket = jenisLayanan === "Paket Ekspres";
 
-  // Update jam reguler sesuai rute
-  const jadwalSelect = document.getElementById('jadwalReguler');
-  if(JADWAL[rute]){
-    jadwalSelect.innerHTML = JADWAL[rute].map(j => `<option value="${j}">${j}</option>`).join('');
+  const passengerField = $("passengerField");
+  const paymentField = $("paymentField");
+  const priceSummary = $("priceSummary");
+  const extraFields = $("extra-fields");
+  const passengerSelect = $("passengers");
+
+  if (passengerField) passengerField.hidden = isPaket;
+  if (paymentField) paymentField.hidden = isPaket;
+  if (priceSummary) priceSummary.hidden = !isReguler;
+  if (extraFields) extraFields.hidden = isReguler || isPaket;
+
+  if (passengerSelect) {
+    passengerSelect.required = !isPaket;
+    if (isReguler && Number(passengerSelect.value) > 8) {
+      passengerSelect.value = "1";
+    }
   }
 
-  // Reset semua dulu
-  document.getElementById('penumpang-box').style.display = 'block';
-  document.getElementById('paket-fields').style.display = 'none';
-  document.getElementById('jadwal-reguler-box').style.display = 'none';
-  document.getElementById('jam-bebas-box').style.display = 'block';
-  document.getElementById('extra-fields').style.display = 'none';
-  ['field-tour','field-sekolah','field-event','field-carter'].forEach(id => {
-    document.getElementById(id).style.display = 'none';
+  const extraLabel = $("extraLabel");
+  if (extraLabel) {
+    const labelText = isPaket
+      ? "Detail paket / barang"
+      : "Detail kebutuhan " + jenisLayanan;
+    const textNode = extraLabel.firstChild;
+    if (textNode && textNode.nodeType === Node.TEXT_NODE) {
+      textNode.textContent = labelText;
+    }
+  }
+
+  updateHarga();
+}
+
+// Hitung harga otomatis untuk Travel Reguler.
+function updateHarga() {
+  const routeSelect = $("routeSelect");
+  const passengerSelect = $("passengers");
+
+  if (!routeSelect || !passengerSelect) return;
+
+  const rute = routeSelect.value;
+  const hargaSatuan = TARIF[rute];
+  const jumlahPenumpang = Number(passengerSelect.value || 1);
+
+  const unitPrice = $("unitPrice");
+  const passengerCount = $("passengerCount");
+  const totalPrice = $("totalPrice");
+  const priceMessage = $("priceMessage");
+
+  if (unitPrice) {
+    unitPrice.textContent = hargaSatuan
+      ? formatRupiah(hargaSatuan)
+      : "Konfirmasi admin";
+  }
+
+  if (passengerCount) {
+    passengerCount.textContent = jumlahPenumpang + " orang";
+  }
+
+  if (totalPrice) {
+    totalPrice.textContent = hargaSatuan
+      ? formatRupiah(hargaSatuan * jumlahPenumpang)
+      : "Konfirmasi admin";
+  }
+
+  if (priceMessage) {
+    priceMessage.textContent = hargaSatuan
+      ? "Estimasi total tiket. Harga dan ketersediaan akan dikonfirmasi admin."
+      : "Tarif rute ini belum tersedia. Silakan konfirmasi kepada admin BE TRANS.";
+  }
+}
+
+// Format tanggal tanpa masalah pergeseran zona waktu.
+function formatTanggal(tanggalISO) {
+  if (!tanggalISO) return "-";
+
+  const bagian = tanggalISO.split("-").map(Number);
+  const tanggal = new Date(bagian[0], bagian[1] - 1, bagian[2]);
+
+  return tanggal.toLocaleDateString("id-ID", {
+    day: "2-digit",
+    month: "long",
+    year: "numeric"
   });
-
-  if(s === 'Paket Ekspres'){
-    document.getElementById('penumpang-box').style.display = 'none';
-    document.getElementById('paket-fields').style.display = 'block';
-  } else if(s === 'Travel Reguler'){
-    document.getElementById('jadwal-reguler-box').style.display = 'block';
-    document.getElementById('jam-bebas-box').style.display = 'none';
-    document.getElementById('passengers').max = 8;
-  } else if(s === 'Tour Wisata'){
-    document.getElementById('extra-fields').style.display = 'block';
-    document.getElementById('field-tour').style.display = 'block';
-  } else if(s === 'Antar-Jemput Anak Sekolah'){
-    document.getElementById('extra-fields').style.display = 'block';
-    document.getElementById('field-sekolah').style.display = 'block';
-  } else if(s === 'Transportasi Event & Acara Khusus'){
-    document.getElementById('extra-fields').style.display = 'block';
-    document.getElementById('field-event').style.display = 'block';
-  } else if(s === 'Carter / Private Travel' || s === 'Sewa Kendaraan Harian' || s === 'Langganan Bulanan'){
-    document.getElementById('extra-fields').style.display = 'block';
-    document.getElementById('field-carter').style.display = 'block';
-    document.getElementById('passengers').max = 20;
-  }
 }
 
-// Kirim ke WA
-function sendWA(){
-  const name = document.getElementById('name').value;
-  const phone = document.getElementById('phone').value;
-  const service = document.getElementById('service').value;
-  const rute = document.getElementById('routeSelect').value;
-  const pickup = document.getElementById('pickup').value;
-  const destination = document.getElementById('destination').value;
-  const date = document.getElementById('date').value;
-  const jam = service === 'Travel Reguler' ? document.getElementById('jadwalReguler').value : document.getElementById('time').value;
-  const passengers = document.getElementById('passengers').value;
-  const payment = document.getElementById('payment').value;
+// Membuat dan mengirim pesan pemesanan ke WhatsApp.
+function sendWA(event) {
+  if (event) event.preventDefault();
 
-  if(!name || !phone || !pickup || !destination || !date){
-    alert("Mohon lengkapi semua data yang diperlukan!");
+  const form = $("bookingForm");
+  if (form && !form.reportValidity()) return;
+
+  const nama = $("name")?.value.trim() || "";
+  const nomor = $("phone")?.value.trim() || "";
+  const layanan = $("service")?.value || "";
+  const rute = $("routeSelect")?.value || "";
+  const jemput = $("pickup")?.value.trim() || "";
+  const tujuan = $("destination")?.value.trim() || "";
+  const tanggal = $("date")?.value || "";
+  const jam = $("time")?.value || "";
+  const jumlah = Number($("passengers")?.value || 1);
+  const pembayaran = $("payment")?.value || "Konfirmasi dengan admin";
+  const catatan = $("notes")?.value.trim() || "";
+  const detail = $("extraDetails")?.value.trim() || "";
+
+  // Validasi nomor telepon.
+  if (!/^[0-9+\-\s]{8,18}$/.test(nomor)) {
+    alert("Periksa kembali nomor WhatsApp. Masukkan nomor yang aktif.");
+    $("phone")?.focus();
     return;
   }
-  if(service === 'Paket Ekspres' && !document.getElementById('namaBarang').value){
-    alert("Mohon isi Nama Barang / Isi Paketnya dulu!");
+
+  const isReguler = layanan === "Travel Reguler";
+  const isPaket = layanan === "Paket Ekspres";
+  const harga = TARIF[rute];
+
+  if (isPaket && !detail) {
+    alert("Mohon isi detail paket atau barang yang akan dikirim.");
+    $("extraDetails")?.focus();
     return;
   }
-  if(service === 'Antar-Jemput Anak Sekolah' && !document.getElementById('namaAnak').value){
-    alert("Mohon isi Nama Anak dulu!");
+
+  if (isReguler && !harga) {
+    alert("Tarif untuk rute ini belum tersedia. Silakan hubungi admin untuk konfirmasi harga.");
     return;
   }
 
-  const tgl = new Date(date).toLocaleDateString('id-ID', {day:'2-digit', month:'2-digit', year:'numeric'});
+  const pesan = [
+    "HALO BE TRANS, SAYA INGIN MEMESAN:",
+    "",
+    "*Nama pemesan:* " + nama,
+    "*Nomor WhatsApp:* " + nomor,
+    "*Layanan:* " + layanan,
+    "*Rute perjalanan:* " + rute,
+    "*Alamat penjemputan:* " + jemput,
+    "*Alamat tujuan:* " + tujuan,
+    "*Tanggal perjalanan:* " + formatTanggal(tanggal),
+    "*Jam keberangkatan:* " + jam + " WIB"
+  ];
 
-  let msg = `Halo BE TRANS, saya mau pesan:%0A%0A` +
-    `*Nama:* ${name}%0A` +
-    `*No WA:* ${phone}%0A` +
-    `*Layanan:* ${service}%0A` +
-    `*Deskripsi:* ${DESKRIPSI[service].text}%0A` +
-    `*Rute:* ${rute}%0A` +
-    `*Penjemputan:* ${pickup}%0A` +
-    `*Tujuan:* ${destination}%0A` +
-    `*Tanggal:* ${tgl}%0A` +
-    `*Jam:* ${jam} ${service==='Travel Reguler' ? '(JADWAL REGULER)' : ''}%0A`;
-
-  if(service === 'Paket Ekspres'){
-    msg += `*Jenis Paket:* ${document.getElementById('jenisPaket').value}%0A` +
-      `*Nama Barang:* ${document.getElementById('namaBarang').value}%0A` +
-      `*Jumlah:* ${document.getElementById('jumlahPaket').value} koli%0A` +
-      `*Berat:* ${document.getElementById('beratPaket').value}%0A`;
+  if (isPaket) {
+    pesan.push("*Detail paket / barang:* " + detail);
   } else {
-    msg += `*Jumlah Penumpang:* ${passengers} orang%0A`;
+    pesan.push("*Jumlah penumpang:* " + jumlah + " orang");
   }
 
-  if(service === 'Tour Wisata'){
-    msg += `*Destinasi:* ${document.getElementById('destinasiWisata').value}%0A` +
-      `*Durasi Tour:* ${document.getElementById('hariTour').value} hari%0A`;
-  }
-  if(service === 'Antar-Jemput Anak Sekolah'){
-    msg += `*Nama Anak:* ${document.getElementById('namaAnak').value}%0A` +
-      `*Sekolah:* ${document.getElementById('namaSekolah').value}%0A` +
-      `*Jam Pergi:* ${document.getElementById('jamSekolahPergi').value}%0A` +
-      `*Jam Pulang:* ${document.getElementById('jamSekolahPulang').value}%0A`;
-  }
-  if(service === 'Transportasi Event & Acara Khusus'){
-    msg += `*Jenis Acara:* ${document.getElementById('jenisEvent').value}%0A` +
-      `*Butuh Unit:* ${document.getElementById('unitEvent').value} unit%0A`;
-  }
-  if(service === 'Carter / Private Travel' || service === 'Sewa Kendaraan Harian' || service === 'Langganan Bulanan'){
-    msg += `*Durasi Sewa:* ${document.getElementById('durasiSewa').value}%0A` +
-      `*Paket Sewa:* ${document.getElementById('paketSewa').value}%0A`;
+  if (isReguler) {
+    pesan.push(
+      "*Harga per penumpang:* " + formatRupiah(harga),
+      "*Estimasi total:* " + formatRupiah(harga * jumlah)
+    );
+  } else if (!isPaket) {
+    pesan.push("*Detail kebutuhan:* " + (detail || "Akan dikonfirmasi admin"));
   }
 
-  msg += `*Pembayaran:* ${payment}%0A%0A` + `Mohon konfirmasi ya, terima kasih!`;
+  pesan.push("*Metode pembayaran:* " + pembayaran);
 
-  window.open(`https://wa.me/6281949388429?text=${msg}`, '_blank');
+  if (catatan) {
+    pesan.push("*Catatan tambahan:* " + catatan);
+  }
+
+  pesan.push(
+    "",
+    "Mohon konfirmasi ketersediaan dan detail pemesanan saya.",
+    "Terima kasih."
+  );
+
+  const urlWhatsApp =
+    "https://wa.me/" +
+    NOMOR_WA_ADMIN +
+    "?text=" +
+    encodeURIComponent(pesan.join("\n"));
+
+  window.open(urlWhatsApp, "_blank");
 }
 
-document.addEventListener('DOMContentLoaded', function(){
-  const today = new Date().toISOString().split('T')[0];
-  document.getElementById('date').min = today;
-  document.getElementById('time').value = '08:00';
+// Inisialisasi setelah seluruh HTML selesai dimuat.
+document.addEventListener("DOMContentLoaded", function () {
+  const dateInput = $("date");
 
-  document.getElementById('service').addEventListener('change', updateForm);
-  document.getElementById('routeSelect').addEventListener('change', updateForm);
-  updateForm();
+  // Ambil tanggal lokal perangkat, bukan tanggal UTC.
+  if (dateInput) {
+    const sekarang = new Date();
+    const tanggalLokal = new Date(
+      sekarang.getTime() - sekarang.getTimezoneOffset() * 60000
+    ).toISOString().slice(0, 10);
 
-  // Menu HP
-  const menuToggle = document.querySelector('.menu-toggle');
-  const navLinks = document.querySelector('.nav-links');
-  if(menuToggle){
-    menuToggle.addEventListener('click', function(){
-      const isOpen = navLinks.style.display === 'flex';
-      navLinks.style.display = isOpen ? 'none' : 'flex';
-      if(!isOpen){
-        navLinks.style.flexDirection = 'column';
-        navLinks.style.position = 'absolute';
-        navLinks.style.top = '100%'; navLinks.style.left = '0';
-        navLinks.style.width = '100%'; navLinks.style.background = 'rgba(0,0,0,0.95)';
-        navLinks.style.padding = '20px'; navLinks.style.gap = '15px';
-        navLinks.style.borderTop = '2px solid #ff6b00';
-      }
+    dateInput.min = tanggalLokal;
+  }
+
+  const year = $("year");
+  if (year) year.textContent = new Date().getFullYear();
+
+  $("service")?.addEventListener("change", updateForm);
+  $("routeSelect")?.addEventListener("change", updateHarga);
+  $("passengers")?.addEventListener("change", updateHarga);
+
+  const bookingForm = $("bookingForm");
+  if (bookingForm) {
+    bookingForm.addEventListener("submit", sendWA);
+  }
+
+  // Menu navigasi untuk HP.
+  const menuToggle = document.querySelector(".menu-toggle");
+  const navLinks = document.querySelector(".nav-links");
+
+  if (menuToggle && navLinks) {
+    menuToggle.addEventListener("click", function () {
+      const menuTerbuka = navLinks.classList.toggle("open");
+      menuToggle.setAttribute("aria-expanded", String(menuTerbuka));
+    });
+
+    navLinks.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        navLinks.classList.remove("open");
+        menuToggle.setAttribute("aria-expanded", "false");
+      });
     });
   }
+
+  updateForm();
 });
