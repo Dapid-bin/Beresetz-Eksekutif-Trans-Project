@@ -1,0 +1,118 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 700 440" width="700" height="440">
+  <defs>
+    <linearGradient id="skyBg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1E6FD9"/>
+      <stop offset="55%" stop-color="#569FF7"/>
+      <stop offset="100%" stop-color="#CFE4FF"/>
+    </linearGradient>
+    <linearGradient id="busBodyWhite" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="70%" stop-color="#F1F5F9"/>
+      <stop offset="100%" stop-color="#CBD5E1"/>
+    </linearGradient>
+    <linearGradient id="windshieldGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0F172A"/>
+      <stop offset="45%" stop-color="#1E293B"/>
+      <stop offset="100%" stop-color="#334155"/>
+    </linearGradient>
+    <linearGradient id="liveryYellow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#FFE000"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+    <filter id="busShadow" x="-10%" y="-10%" width="120%" height="125%">
+      <feDropShadow dx="0" dy="18" stdDeviation="12" flood-color="#000000" flood-opacity="0.65"/>
+    </filter>
+  </defs>
+
+  <!-- Sky & Lush Green Trees Backdrop -->
+  <rect width="700" height="440" fill="url(#skyBg)"/>
+  <!-- Clouds -->
+  <ellipse cx="140" cy="85" rx="90" ry="30" fill="#FFFFFF" opacity="0.65"/>
+  <ellipse cx="200" cy="75" rx="70" ry="26" fill="#FFFFFF" opacity="0.8"/>
+  <ellipse cx="480" cy="60" rx="110" ry="28" fill="#FFFFFF" opacity="0.5"/>
+  <!-- Foliage / Trees Right -->
+  <circle cx="590" cy="110" r="95" fill="#14532D"/>
+  <circle cx="645" cy="155" r="85" fill="#166534"/>
+  <circle cx="530" cy="145" r="65" fill="#15803D"/>
+  <circle cx="660" cy="220" r="70" fill="#14532D"/>
+
+  <!-- Asphalt Highway -->
+  <polygon points="0,330 700,260 700,440 0,440" fill="#18181B"/>
+  <polygon points="0,330 700,260 700,272 0,344" fill="#3F3F46"/>
+  <!-- Road Yellow Stripes -->
+  <polygon points="0,415 240,365 265,375 0,435" fill="#FFD000"/>
+
+  <!-- EXECUTIVE BUS / COACH (3/4 Front-Side Perspective) -->
+  <g filter="url(#busShadow)">
+    <!-- Ground Contact Shadow -->
+    <ellipse cx="410" cy="365" rx="235" ry="24" fill="#000000" opacity="0.85"/>
+
+    <!-- Side Body (Right perspective) -->
+    <path d="M 415 88 L 628 132 Q 642 136 644 152 L 646 290 Q 645 304 630 307 L 420 352 Z" fill="url(#busBodyWhite)" stroke="#94A3B8" stroke-width="1.5"/>
+
+    <!-- Side Dark Windows -->
+    <polygon points="445,124 636,154 636,212 445,212" fill="#0F172A"/>
+    <!-- Window Pillars -->
+    <line x1="495" y1="131" x2="495" y2="212" stroke="#1E293B" stroke-width="5"/>
+    <line x1="548" y1="140" x2="548" y2="212" stroke="#1E293B" stroke-width="5"/>
+    <line x1="596" y1="147" x2="596" y2="212" stroke="#1E293B" stroke-width="5"/>
+    <!-- Window Glass Reflection -->
+    <polygon points="452,130 630,158 630,174 452,152" fill="#FFFFFF" opacity="0.14"/>
+
+    <!-- Side Livery Stripes (Yellow & Black) -->
+    <polygon points="435,222 645,216 645,256 435,274" fill="url(#liveryYellow)"/>
+    <polygon points="435,274 645,256 645,278 435,302" fill="#09090B"/>
+    <!-- Side Branding Text -->
+    <text x="535" y="252" transform="rotate(-4.5 535 252)" text-anchor="middle" font-family="'Montserrat', Arial, sans-serif" font-weight="900" font-style="italic" font-size="23" fill="#09090B">BE TRANS</text>
+
+    <!-- Rear & Front Side Wheels -->
+    <circle cx="595" cy="306" r="26" fill="#09090B" stroke="#334155" stroke-width="3"/>
+    <circle cx="595" cy="306" r="13" fill="#CBD5E1"/>
+    <circle cx="478" cy="334" r="34" fill="#09090B" stroke="#334155" stroke-width="4"/>
+    <circle cx="478" cy="334" r="17" fill="#E2E8F0"/>
+    <circle cx="478" cy="334" r="7" fill="#09090B"/>
+
+    <!-- Front Cabin Structure -->
+    <path d="M 225 106 Q 230 82 260 80 L 405 84 Q 428 86 432 112 L 436 335 Q 434 356 410 358 L 238 352 Q 214 348 212 325 L 214 140 Z" fill="url(#busBodyWhite)" stroke="#CBD5E1" stroke-width="2"/>
+
+    <!-- Roof AC Pod -->
+    <path d="M 275 80 Q 335 68 395 82 L 385 88 L 282 88 Z" fill="#E2E8F0"/>
+
+    <!-- Upper Panoramic Windshield -->
+    <path d="M 232 106 Q 325 94 414 106 L 418 152 Q 325 144 226 152 Z" fill="#09090B"/>
+    <!-- LED Destination Sign: BE TRANS -->
+    <text x="322" y="132" text-anchor="middle" font-family="'Montserrat', Arial, sans-serif" font-weight="900" font-style="italic" font-size="16" fill="#FFD000" letter-spacing="1.5">BE TRANS</text>
+
+    <!-- Main Lower Windshield -->
+    <path d="M 225 162 Q 325 154 419 162 L 422 256 Q 325 266 220 256 Z" fill="url(#windshieldGrad)" stroke="#09090B" stroke-width="4"/>
+    <!-- Windshield Glass Glare -->
+    <polygon points="236,168 310,164 275,248 228,248" fill="#FFFFFF" opacity="0.16"/>
+    <!-- Wipers -->
+    <line x1="255" y1="254" x2="320" y2="246" stroke="#09090B" stroke-width="4" stroke-linecap="round"/>
+    <line x1="330" y1="254" x2="398" y2="246" stroke="#09090B" stroke-width="4" stroke-linecap="round"/>
+
+    <!-- Side Mirrors (Horn Style) -->
+    <path d="M 225 135 Q 192 135 190 165 L 190 212" fill="none" stroke="#09090B" stroke-width="6" stroke-linecap="round"/>
+    <rect x="181" y="168" width="16" height="46" rx="6" fill="#18181B" stroke="#FFD000" stroke-width="1.5"/>
+
+    <path d="M 424 135 Q 456 135 458 165 L 458 212" fill="none" stroke="#09090B" stroke-width="6" stroke-linecap="round"/>
+    <rect x="450" y="168" width="16" height="46" rx="6" fill="#18181B" stroke="#FFD000" stroke-width="1.5"/>
+
+    <!-- Front Grille & Chrome Emblem -->
+    <path d="M 248 272 L 396 272 L 386 322 L 258 322 Z" fill="#09090B" stroke="#94A3B8" stroke-width="2"/>
+    <line x1="254" y1="286" x2="390" y2="286" stroke="#334155" stroke-width="2"/>
+    <line x1="256" y1="300" x2="388" y2="300" stroke="#334155" stroke-width="2"/>
+    <circle cx="322" cy="296" r="11" fill="#E2E8F0" stroke="#09090B" stroke-width="2"/>
+
+    <!-- Sleek LED Headlights -->
+    <polygon points="218,274 252,284 246,308 216,298" fill="#FFFFFF" stroke="#FFD000" stroke-width="2"/>
+    <polygon points="426,274 392,284 398,308 428,298" fill="#FFFFFF" stroke="#FFD000" stroke-width="2"/>
+    <!-- LED DRL Glow -->
+    <line x1="218" y1="274" x2="252" y2="284" stroke="#38BDF8" stroke-width="3"/>
+    <line x1="426" y1="274" x2="392" y2="284" stroke="#38BDF8" stroke-width="3"/>
+
+    <!-- Front Yellow License Plate -->
+    <rect x="292" y="330" width="60" height="16" rx="3" fill="#FFD000" stroke="#09090B" stroke-width="1.5"/>
+    <text x="322" y="341" text-anchor="middle" font-family="Arial, sans-serif" font-weight="900" font-size="8.5" fill="#09090B">BE TRANS</text>
+  </g>
+</svg>
