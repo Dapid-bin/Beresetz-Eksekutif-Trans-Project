@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BE TRANS — Beresetz Eksekutif Tour And Travel | Door-to-Door</title>
+  <meta name="description" content="Perjalanan nyaman, aman, dan tepat waktu bersama BE TRANS. Layanan Travel Reguler, Carter/Private, Paket Ekspres, dan Tour Wisata Door-to-Door." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { yellow: '#FFD000', gold: '#F5B800', dark: '#0B0B0D', charcoal: '#16161A', gray: '#F4F5F7' } },
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], display: ['"Montserrat"', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#F5F6F8] text-zinc-900 font-sans antialiased pb-20 md:pb-0">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-50 bg-[#0B0B0D]/95 backdrop-blur-md border-b border-zinc-800/80 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="#home" class="flex items-center shrink-0 group">
+          <img src="assets/logo-betrans.svg" alt="BE TRANS" class="h-10 md:h-12 w-auto transition-transform duration-200 group-hover:scale-105" />
+        </a>
+        <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2 text-sm font-semibold">
+          <a href="#home" class="nav-pill active flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-yellow text-zinc-950 font-bold shadow-sm transition"><i data-lucide="home" class="w-4 h-4"></i><span>Home</span></a>
+          <div class="relative group">
+            <button type="button" class="flex items-center gap-1 px-3.5 py-2 rounded-lg text-zinc-200 hover:text-brand-yellow hover:bg-zinc-900 transition"><span>Layanan</span><i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 group-hover:text-brand-yellow transition-transform group-hover:rotate-180"></i></button>
+            <div class="absolute left-0 mt-1 w-56 rounded-xl bg-zinc-950 border border-zinc-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50">
+              <a href="#layanan" onclick="selectServiceFilter('Carter / Private')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Carter / Private</a>
+              <a href="#layanan" onclick="selectServiceFilter('Travel Reguler')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Travel Reguler</a>
+              <a href="#layanan" onclick="selectServiceFilter('Paket Ekspres')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Paket Ekspres</a>
+              <a href="#layanan" onclick="selectServiceFilter('Tour Wisata')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Tour Wisata</a>
+              <a href="#layanan" onclick="selectServiceFilter('Sewa Harian')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Sewa Harian & Event</a>
+            </div>
+          </div>
+          <div class="relative group">
+            <button type="button" class="flex items-center gap-1 px-3.5 py-2 rounded-lg text-zinc-200 hover:text-brand-yellow hover:bg-zinc-900 transition"><span>Rute</span><i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 group-hover:text-brand-yellow transition-transform group-hover:rotate-180"></i></button>
+            <div class="absolute left-0 mt-1 w-60 rounded-xl bg-zinc-950 border border-zinc-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50">
+              <a href="#booking-widget" onclick="presetRoute('Tasikmalaya', 'Jakarta')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Tasikmalaya ↔ Jakarta</a>
+              <a href="#booking-widget" onclick="presetRoute('Tasikmalaya', 'Bandung')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Tasikmalaya ↔ Bandung</a>
+              <a href="#booking-widget" onclick="presetRoute('Tasikmalaya', 'Bekasi')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Tasikmalaya ↔ Bekasi</a>
+              <a href="#booking-widget" onclick="presetRoute('Garut', 'Jakarta')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Garut ↔ Jakarta</a>
+              <a href="#booking-widget" onclick="presetRoute('Bandung', 'Jakarta')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Bandung ↔ Jakarta</a>
+              <a href="#rute" class="block px-4 py-2.5 text-xs uppercase tracking-wider text-brand-yellow border-t border-zinc-800 mt-1 font-bold">Lihat Semua Rute →</a>
+            </div>
+          </div>
+          <a href="#jadwal" class="px-3.5 py-2 rounded-lg text-zinc-200 hover:text-brand-yellow hover:bg-zinc-900 transition">Jadwal Reguler</a>
+          <a href="#cara-pesan" class="px-3.5 py-2 rounded-lg text-zinc-200 hover:text-brand-yellow hover:bg-zinc-900 transition">Cara Pesan</a>
+          <a href="#booking-widget" class="px-3.5 py-2 rounded-lg text-zinc-200 hover:text-brand-yellow hover:bg-zinc-900 transition">Pesan Sekarang</a>
+        </nav>
+        <div class="flex items-center gap-3">
+          <a href="https://wa.me/6281234567890?text=Halo%20Admin%20BE%20TRANS,%20saya%20ingin%20tanya%20jadwal%20dan%20pemesanan%20travel." target="_blank" rel="noopener" class="hidden sm:inline-flex items-center gap-2 px-4 py-2.5 rounded-lg bg-brand-yellow hover:bg-brand-gold text-zinc-950 font-extrabold text-sm shadow-md shadow-yellow-500/20 transition transform hover:-translate-y-0.5"><i data-lucide="message-circle" class="w-4 h-4 fill-zinc-950"></i><span>Hubungi Kami</span></a>
+          <button id="mobile-menu-btn" type="button" aria-label="Buka Menu" class="lg:hidden p-2 rounded-lg text-zinc-200 hover:text-brand-yellow hover:bg-zinc-900 focus:outline-none"><i data-lucide="menu" class="w-7 h-7"></i></button>
+        </div>
+      </div>
+    </div>
+    <div id="mobile-menu" class="hidden lg:hidden bg-zinc-950 border-t border-zinc-800 px-4 pt-3 pb-5 space-y-2">
+      <a href="#home" class="mobile-link flex items-center gap-2 px-3 py-2.5 rounded-lg bg-brand-yellow text-zinc-950 font-bold text-sm"><i data-lucide="home" class="w-4 h-4"></i> Home</a>
+      <a href="#layanan" class="mobile-link block px-3 py-2.5 rounded-lg text-zinc-200 hover:bg-zinc-900 font-semibold text-sm">Layanan Kami</a>
+      <a href="#rute" class="mobile-link block px-3 py-2.5 rounded-lg text-zinc-200 hover:bg-zinc-900 font-semibold text-sm">Rute Layanan</a>
+      <a href="#jadwal" class="mobile-link block px-3 py-2.5 rounded-lg text-zinc-200 hover:bg-zinc-900 font-semibold text-sm">Jadwal Reguler</a>
+      <a href="#cara-pesan" class="mobile-link block px-3 py-2.5 rounded-lg text-zinc-200 hover:bg-zinc-900 font-semibold text-sm">Cara Pesan</a>
+      <a href="https://wa.me/6281234567890?text=Halo%20Admin%20BE%20TRANS,%20saya%20mau%20pesan%20travel." target="_blank" class="flex items-center justify-center gap-2 w-full mt-2 px-4 py-3 rounded-lg bg-brand-yellow text-zinc-950 font-extrabold text-sm"><i data-lucide="message-circle" class="w-4 h-4"></i> Hubungi Kami via WhatsApp</a>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <section id="home" class="relative overflow-hidden bg-[#0B0B0D] text-white">
+    <div class="hero-bg-graphics absolute inset-0 pointer-events-none">
+      <div class="hero-yellow-wedge"></div>
+      <div class="hero-red-accent"></div>
+      <div class="hero-stripe-1"></div>
+      <div class="hero-stripe-2"></div>
+    </div>
+    <button id="hero-prev" type="button" aria-label="Slide Sebelumnya" class="hidden md:flex items-center justify-center w-9 h-9 rounded-full bg-white/90 hover:bg-brand-yellow text-zinc-950 shadow-lg absolute left-4 top-1/2 -translate-y-1/2 z-30 transition"><i data-lucide="chevron-left" class="w-5 h-5"></i></button>
+    <button id="hero-next" type="button" aria-label="Slide Berikutnya" class="hidden md:flex items-center justify-center w-9 h-9 rounded-full bg-white/90 hover:bg-brand-yellow text-zinc-950 shadow-lg absolute right-4 top-1/2 -translate-y-1/2 z-30 transition"><i data-lucide="chevron-right" class="w-5 h-5"></i></button>
+    <div class="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 pb-20 md:pt-12 md:pb-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-4 items-center">
+        <div class="lg:col-span-3 flex justify-center lg:justify-start">
+          <div class="relative w-44 h-44 sm:w-52 sm:h-52 lg:w-60 lg:h-60 drop-shadow-[0_14px_28px_rgba(0,0,0,0.85)] transform hover:scale-105 transition duration-300">
+            <img src="assets/emblem-badge.svg" alt="Travel Beresetz Eksekutif Door to Door" class="w-full h-full object-contain" />
+          </div>
+        </div>
+        <div class="lg:col-span-5 text-center flex flex-col items-center">
+          <h1 id="hero-title" class="font-display font-black italic text-4xl sm:text-5xl xl:text-[54px] tracking-tight leading-none uppercase drop-shadow-[0_4px_10px_rgba(0,0,0,0.9)]"><span class="text-brand-yellow">BE</span> <span class="text-white">TRANS</span></h1>
+          <div class="mt-2.5 bg-brand-yellow text-zinc-950 px-5 py-1.5 -skew-x-12 shadow-lg border border-yellow-300">
+            <p id="hero-ribbon" class="skew-x-12 font-extrabold italic text-xs sm:text-sm md:text-base tracking-wide">Beresetz Eksekutif Tour And Travel</p>
+          </div>
+          <p id="hero-tagline" class="mt-4 text-sm sm:text-base md:text-lg font-bold italic text-white leading-snug max-w-md drop-shadow-[0_2px_6px_rgba(0,0,0,0.95)]">Perjalanan nyaman, aman,<br/>dan tepat waktu bersama <span class="text-brand-yellow">BE TRANS</span></p>
+          <div class="mt-5 inline-flex flex-wrap items-center justify-center gap-3 sm:gap-4 bg-zinc-950/85 backdrop-blur-md border border-zinc-700/80 rounded-2xl px-4 py-2.5 shadow-xl">
+            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white"><span class="w-6 h-6 rounded-md bg-brand-yellow text-zinc-950 flex items-center justify-center"><i data-lucide="shield-check" class="w-4 h-4 stroke-[2.5]"></i></span><span>Aman</span></div>
+            <span class="text-zinc-600">|</span>
+            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white"><span class="w-6 h-6 rounded-full bg-brand-yellow text-zinc-950 flex items-center justify-center"><i data-lucide="clock" class="w-4 h-4 stroke-[2.5]"></i></span><span>Tepat Waktu</span></div>
+            <span class="text-zinc-600">|</span>
+            <div class="flex items-center gap-1.5 text-xs sm:text-sm font-bold text-white"><span class="w-6 h-6 rounded-md bg-brand-yellow text-zinc-950 flex items-center justify-center"><i data-lucide="door-open" class="w-4 h-4 stroke-[2.5]"></i></span><span>Door-to-Door</span></div>
+          </div>
+          <div class="mt-4 flex items-center gap-2">
+            <button type="button" onclick="setHeroSlide(0)" class="hero-dot w-2.5 h-2.5 rounded-full bg-brand-yellow transition-all" aria-label="Slide 1"></button>
+            <button type="button" onclick="setHeroSlide(1)" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all" aria-label="Slide 2"></button>
+            <button type="button" onclick="setHeroSlide(2)" class="hero-dot w-2.5 h-2.5 rounded-full bg-white/50 hover:bg-white transition-all" aria-label="Slide 3"></button>
+          </div>
+        </div>
+        <div class="lg:col-span-4 flex justify-center lg:justify-end">
+          <div class="relative w-full max-w-md lg:max-w-none rounded-2xl overflow-hidden shadow-2xl border-2 border-brand-yellow/40">
+            <img src="assets/hero-bus.svg" alt="Armada Eksekutif BE TRANS" class="w-full h-auto object-cover" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING WIDGET -->
+  <section id="booking-widget" class="relative z-30 max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 -mt-12 md:-mt-14">
+    <div class="inline-flex items-center gap-2 bg-brand-yellow text-zinc-950 font-extrabold text-sm sm:text-base px-5 py-2.5 rounded-t-2xl shadow-md"><i data-lucide="ticket" class="w-5 h-5 stroke-[2.5]"></i><span>Pesan Tiket Sekarang</span></div>
+    <div class="bg-white rounded-b-2xl rounded-tr-2xl shadow-[0_12px_35px_rgba(0,0,0,0.09)] border border-zinc-200/80 p-4 sm:p-6">
+      <form id="ticket-search-form" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3.5 items-stretch">
+        <div class="lg:col-span-3 relative flex items-center gap-3 border border-zinc-200 hover:border-brand-yellow focus-within:border-brand-yellow focus-within:ring-2 focus-within:ring-yellow-400/30 rounded-xl px-3.5 py-2.5 bg-zinc-50/50 transition">
+          <div class="text-zinc-900 shrink-0"><i data-lucide="map-pin" class="w-5 h-5 fill-zinc-900 text-white"></i></div>
+          <div class="w-full"><label for="origin-city" class="block text-xs font-extrabold text-zinc-800">Dari</label>
+            <select id="origin-city" required class="w-full bg-transparent text-xs sm:text-sm text-zinc-600 font-medium focus:outline-none cursor-pointer">
+              <option value="">Pilih kota asal...</option>
+              <option value="Tasikmalaya">Tasikmalaya</option>
+              <option value="Garut">Garut</option>
+              <option value="Bandung">Bandung</option>
+              <option value="Jakarta">Jakarta</option>
+              <option value="Bogor">Bogor</option>
+              <option value="Depok">Depok</option>
+              <option value="Tangerang">Tangerang</option>
+              <option value="Bekasi">Bekasi</option>
+            </select>
+          </div>
+        </div>
+        <div class="lg:col-span-3 relative flex items-center gap-3 border border-zinc-200 hover:border-brand-yellow focus-within:border-brand-yellow focus-within:ring-2 focus-within:ring-yellow-400/30 rounded-xl px-3.5 py-2.5 bg-zinc-50/50 transition">
+          <div class="text-zinc-900 shrink-0"><i data-lucide="flag" class="w-5 h-5"></i></div>
+          <div class="w-full"><label for="dest-city" class="block text-xs font-extrabold text-zinc-800">Ke</label>
+            <select id="dest-city" required class="w-full bg-transparent text-xs sm:text-sm text-zinc-600 font-medium focus:outline-none cursor-pointer">
+              <option value="">Pilih kota tujuan...</option>
+              <option value="Tasikmalaya">Tasikmalaya</option>
+              <option value="Garut">Garut</option>
+              <option value="Bandung">Bandung</option>
+              <option value="Jakarta">Jakarta</option>
+              <option value="Bogor">Bogor</option>
+              <option value="Depok">Depok</option>
+              <option value="Tangerang">Tangerang</option>
+              <option value="Bekasi">Bekasi</option>
+            </select>
+          </div>
+        </div>
+        <div class="lg:col-span-2 relative flex items-center gap-3 border border-zinc-200 hover:border-brand-yellow focus-within:border-brand-yellow focus-within:ring-2 focus-within:ring-yellow-400/30 rounded-xl px-3.5 py-2.5 bg-zinc-50/50 transition">
+          <div class="text-zinc-900 shrink-0"><i data-lucide="calendar" class="w-5 h-5"></i></div>
+          <div class="w-full"><label for="depart-date" class="block text-xs font-extrabold text-zinc-800">Tanggal Berangkat</label><input type="date" id="depart-date" required class="w-full bg-transparent text-xs sm:text-sm text-zinc-600 font-medium focus:outline-none cursor-pointer" /></div>
+        </div>
+        <div class="lg:col-span-2 relative flex items-center gap-3 border border-zinc-200 hover:border-brand-yellow focus-within:border-brand-yellow focus-within:ring-2 focus-within:ring-yellow-400/30 rounded-xl px-3.5 py-2.5 bg-zinc-50/50 transition">
+          <div class="text-zinc-900 shrink-0"><i data-lucide="users" class="w-5 h-5"></i></div>
+          <div class="w-full"><label for="passenger-count" class="block text-xs font-extrabold text-zinc-800">Jumlah Penumpang</label>
+            <select id="passenger-count" class="w-full bg-transparent text-xs sm:text-sm text-zinc-700 font-semibold focus:outline-none cursor-pointer">
+              <option value="1 Orang">1 Orang</option><option value="2 Orang">2 Orang</option><option value="3 Orang">3 Orang</option><option value="4 Orang">4 Orang</option><option value="5 Orang">5 Orang</option><option value="Carter 1 Unit">Carter 1 Unit</option>
+            </select>
+          </div>
+        </div>
+        <div class="sm:col-span-2 lg:col-span-2 flex">
+          <button type="submit" class="w-full flex items-center justify-center gap-2 bg-brand-yellow hover:bg-brand-gold active:scale-[0.99] text-zinc-950 font-extrabold text-sm sm:text-base rounded-xl px-5 py-3.5 shadow-md shadow-yellow-500/20 transition cursor-pointer"><i data-lucide="search" class="w-5 h-5 stroke-[2.5]"></i><span>Cari Jadwal</span></button>
+        </div>
+      </form>
+      <p id="price-preview" class="text-center text-sm font-bold text-zinc-700 mt-3">Pilih rute untuk lihat estimasi harga</p>
+    </div>
+  </section>
+
+  <!-- LAYANAN -->
+  <section id="layanan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="text-center mb-8"><h2 class="font-display font-black italic text-3xl md:text-4xl uppercase">Layanan <span class="text-brand-yellow">Kami</span></h2><p class="text-sm text-zinc-500 mt-2 font-semibold">Pilih layanan sesuai kebutuhan perjalananmu</p></div>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+      <div onclick="selectServiceFilter('Carter / Private')" class="cursor-pointer bg-white rounded-2xl border border-zinc-200 p-5 hover:border-brand-yellow hover:shadow-lg transition"><i data-lucide="car" class="w-8 h-8 text-brand-yellow"></i><h3 class="font-extrabold mt-3">Carter / Private</h3><p class="text-xs text-zinc-500 mt-1">Sewa 1 unit mobil + driver, bebas atur jadwal.</p></div>
+      <div onclick="selectServiceFilter('Travel Reguler')" class="cursor-pointer bg-white rounded-2xl border border-zinc-200 p-5 hover:border-brand-yellow hover:shadow-lg transition"><i data-lucide="users" class="w-8 h-8 text-brand-yellow"></i><h3 class="font-extrabold mt-3">Travel Reguler</h3><p class="text-xs text-zinc-500 mt-1">Berangkat tiap hari, door-to-door, harga per kursi.</p></div>
+      <div onclick="selectServiceFilter('Paket Ekspres')" class="cursor-pointer bg-white rounded-2xl border border-zinc-200 p-5 hover:border-brand-yellow hover:shadow-lg transition"><i data-lucide="package" class="w-8 h-8 text-brand-yellow"></i><h3 class="font-extrabold mt-3">Paket Ekspres</h3><p class="text-xs text-zinc-500 mt-1">Kirim paket & dokumen cepat antar kota.</p></div>
+      <div onclick="selectServiceFilter('Tour Wisata')" class="cursor-pointer bg-white rounded-2xl border border-zinc-200 p-5 hover:border-brand-yellow hover:shadow-lg transition"><i data-lucide="palmtree" class="w-8 h-8 text-brand-yellow"></i><h3 class="font-extrabold mt-3">Tour Wisata</h3><p class="text-xs text-zinc-500 mt-1">Paket liburan rombongan, ziarah & study tour.</p></div>
+      <div onclick="selectServiceFilter('Sewa Harian')" class="cursor-pointer bg-white rounded-2xl border border-zinc-200 p-5 hover:border-brand-yellow hover:shadow-lg transition"><i data-lucide="calendar" class="w-8 h-8 text-brand-yellow"></i><h3 class="font-extrabold mt-3">Sewa Harian & Event</h3><p class="text-xs text-zinc-500 mt-1">Untuk wedding, dinas, & acara kantor.</p></div>
+    </div>
+  </section>
+
+  <!-- RUTE & HARGA - UPDATE TERBARU -->
+  <section id="rute" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4">
+    <div class="text-center mb-8"><h2 class="font-display font-black italic text-3xl md:text-4xl uppercase">Rute <span class="text-brand-yellow">Layanan</span></h2><p class="text-sm text-zinc-500 mt-2 font-semibold">Harga : Carter / Travel Reguler • Door-to-Door • Full AC</p></div>
+    <h3 class="font-display font-extrabold text-lg mb-3 flex items-center gap-2"><span class="w-8 h-8 rounded-lg bg-brand-yellow flex items-center justify-center text-zinc-950"><i data-lucide="map-pin" class="w-4 h-4"></i></span> TASIKMALAYA</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Tasikmalaya ↔ Garut</p><p class="font-black mt-1">Rp 150.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 100.000</span></p><button onclick="presetRoute('Tasikmalaya','Garut')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Tasikmalaya ↔ Bandung</p><p class="font-black mt-1">Rp 250.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 200.000</span></p><button onclick="presetRoute('Tasikmalaya','Bandung')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Tasikmalaya ↔ Jakarta</p><p class="font-black mt-1">Rp 300.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 250.000</span></p><button onclick="presetRoute('Tasikmalaya','Jakarta')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Tasikmalaya ↔ Bogor</p><p class="font-black mt-1">Rp 300.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 250.000</span></p><button onclick="presetRoute('Tasikmalaya','Bogor')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Tasikmalaya ↔ Depok</p><p class="font-black mt-1">Rp 300.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 250.000</span></p><button onclick="presetRoute('Tasikmalaya','Depok')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Tasikmalaya ↔ Tangerang</p><p class="font-black mt-1">Rp 350.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 300.000</span></p><button onclick="presetRoute('Tasikmalaya','Tangerang')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Tasikmalaya ↔ Bekasi</p><p class="font-black mt-1">Rp 300.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 250.000</span></p><button onclick="presetRoute('Tasikmalaya','Bekasi')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+    </div>
+    <h3 class="font-display font-extrabold text-lg mb-3 flex items-center gap-2"><span class="w-8 h-8 rounded-lg bg-brand-yellow flex items-center justify-center text-zinc-950"><i data-lucide="map-pin" class="w-4 h-4"></i></span> GARUT</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 mb-8">
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Garut ↔ Jakarta</p><p class="font-black mt-1">Rp 250.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 230.000</span></p><button onclick="presetRoute('Garut','Jakarta')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Garut ↔ Bogor</p><p class="font-black mt-1">Rp 250.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 230.000</span></p><button onclick="presetRoute('Garut','Bogor')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Garut ↔ Depok</p><p class="font-black mt-1">Rp 250.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 230.000</span></p><button onclick="presetRoute('Garut','Depok')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Garut ↔ Tangerang</p><p class="font-black mt-1">Rp 300.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 280.000</span></p><button onclick="presetRoute('Garut','Tangerang')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Garut ↔ Bekasi</p><p class="font-black mt-1">Rp 250.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 230.000</span></p><button onclick="presetRoute('Garut','Bekasi')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+    </div>
+    <h3 class="font-display font-extrabold text-lg mb-3 flex items-center gap-2"><span class="w-8 h-8 rounded-lg bg-brand-yellow flex items-center justify-center text-zinc-950"><i data-lucide="map-pin" class="w-4 h-4"></i></span> BANDUNG</h3>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Bandung ↔ Garut</p><p class="font-black mt-1">Rp 150.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 100.000</span></p><button onclick="presetRoute('Bandung','Garut')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Bandung ↔ Jakarta</p><p class="font-black mt-1">Rp 250.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 200.000</span></p><button onclick="presetRoute('Bandung','Jakarta')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Bandung ↔ Bogor</p><p class="font-black mt-1">Rp 250.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 200.000</span></p><button onclick="presetRoute('Bandung','Bogor')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Bandung ↔ Depok</p><p class="font-black mt-1">Rp 250.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 200.000</span></p><button onclick="presetRoute('Bandung','Depok')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Bandung ↔ Tangerang</p><p class="font-black mt-1">Rp 300.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 250.000</span></p><button onclick="presetRoute('Bandung','Tangerang')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+      <div class="bg-white rounded-2xl border border-zinc-200 p-4 shadow-sm"><p class="font-bold text-sm">Bandung ↔ Bekasi</p><p class="font-black mt-1">Rp 250.000 <span class="text-zinc-400 font-semibold text-xs">/ Rp 200.000</span></p><button onclick="presetRoute('Bandung','Bekasi')" class="mt-2 text-xs font-extrabold bg-brand-yellow px-3 py-1.5 rounded-lg">Pesan Rute Ini →</button></div>
+    </div>
+  </section>
+
+  <!-- JADWAL -->
+  <section id="jadwal" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+    <div class="bg-zinc-950 text-white rounded-3xl p-6 md:p-8">
+      <h2 class="font-display font-black italic text-2xl md:text-3xl uppercase">Jadwal <span class="text-brand-yellow">Reguler</span></h2>
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 mt-6 text-sm">
+        <div class="bg-zinc-900 rounded-2xl p-4 border border-zinc-800"><p class="font-extrabold">Pagi</p><p class="text-zinc-400 mt-1">05.00 - 09.00 WIB • Setiap Hari</p></div>
+        <div class="bg-zinc-900 rounded-2xl p-4 border border-zinc-800"><p class="font-extrabold">Siang</p><p class="text-zinc-400 mt-1">11.00 - 15.00 WIB • Setiap Hari</p></div>
+        <div class="bg-zinc-900 rounded-2xl p-4 border border-zinc-800"><p class="font-extrabold">Malam</p><p class="text-zinc-400 mt-1">18.00 - 21.00 WIB • Setiap Hari</p></div>
+      </div>
+      <p class="text-xs text-zinc-400 mt-4">* Jam bisa menyesuaikan titik jemput. Konfirmasi ke admin untuk jam pasti.</p>
+    </div>
+  </section>
+
+  <!-- CARA PESAN -->
+  <section id="cara-pesan" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-12">
+    <div class="text-center mb-6"><h2 class="font-display font-black italic text-3xl uppercase">Cara <span class="text-brand-yellow">Pesan</span></h2></div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-4 text-center">
+      <div class="bg-white rounded-2xl border p-5"><p class="font-black text-brand-yellow text-2xl">1</p><p class="font-bold mt-2 text-sm">Pilih Rute & Tanggal</p><p class="text-xs text-zinc-500 mt-1">Isi form di atas</p></div>
+      <div class="bg-white rounded-2xl border p-5"><p class="font-black text-brand-yellow text-2xl">2</p><p class="font-bold mt-2 text-sm">Klik Cari Jadwal</p><p class="text-xs text-zinc-500 mt-1">Lihat estimasi harga</p></div>
+      <div class="bg-white rounded-2xl border p-5"><p class="font-black text-brand-yellow text-2xl">3</p><p class="font-bold mt-2 text-sm">Lanjut ke WhatsApp</p><p class="text-xs text-zinc-500 mt-1">Admin konfirmasi kursi</p></div>
+      <div class="bg-white rounded-2xl border p-5"><p class="font-black text-brand-yellow text-2xl">4</p><p class="font-bold mt-2 text-sm">Dijemput Door-to-Door</p><p class="text-xs text-zinc-500 mt-1">Tinggal tunggu di rumah</p></div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#0B0B0D] text-white py-8">
+    <div class="max-w-7xl mx-auto px-4 text-center"><p class="font-display font-black italic text-xl"><span class="text-brand-yellow">BE</span> TRANS</p><p class="text-xs text-zinc-400 mt-2">Beresetz Eksekutif Tour And Travel • Tasikmalaya — Jabodetabek</p><p class="text-xs text-zinc-500 mt-1">© 2026 BE TRANS. All rights reserved.</p></div>
+  </footer>
+
+  <!-- MODAL -->
+  <div id="booking-modal" class="hidden fixed inset-0 z-[100] items-center justify-center bg-black/70 p-4">
+    <div class="animate-fadeIn bg-white w-full max-w-md rounded-2xl p-5 shadow-2xl">
+      <div class="flex justify-between items-center mb-4"><h3 id="modal-title" class="font-extrabold text-lg">Jadwal Tersedia</h3><button onclick="closeModal()" class="p-1 rounded-lg hover:bg-zinc-100"><i data-lucide="x" class="w-5 h-5"></i></button></div>
+      <div id="modal-body" class="space-y-3 text-sm"></div>
+    </div>
+  </div>
+
+  <!-- FLOATING WA -->
+  <a href="https://wa.me/6281234567890?text=Halo%20Admin%20BE%20TRANS" target="_blank" class="fixed bottom-4 right-4 z-50 flex items-center gap-2 bg-[#25D366] text-white font-extrabold text-sm px-4 py-3 rounded-full shadow-xl"><i data-lucide="message-circle" class="w-5 h-5"></i> Chat Admin</a>
+
+  <script src="script.js"></script>
+</body>
+</html>
