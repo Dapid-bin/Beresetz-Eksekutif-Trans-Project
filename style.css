@@ -1,0 +1,60 @@
+/* BE TRANS - Style Full - Jangan diubah */
+.hero-bg-graphics {
+  background: radial-gradient(circle at 20% 45%, #241900 0%, #0B0B0D 65%);
+}
+.hero-yellow-wedge {
+  position: absolute;
+  top: -15%;
+  left: -8%;
+  width: 56%;
+  height: 135%;
+  background: linear-gradient(135deg, #FFE600 0%, #FFD000 55%, #F59E0B 100%);
+  clip-path: polygon(0 0, 88% 0, 54% 100%, 0% 100%);
+  z-index: 1;
+}
+.hero-red-accent {
+  position: absolute;
+  top: 4%;
+  left: 22%;
+  width: 28%;
+  height: 62%;
+  background: radial-gradient(ellipse at center, #DC2626 0%, #991B1B 55%, transparent 78%);
+  clip-path: polygon(15% 10%, 95% 0%, 75% 45%, 100% 60%, 60% 95%, 10% 75%);
+  opacity: 0.9;
+  z-index: 2;
+}
+.hero-stripe-1 {
+  position: absolute;
+  top: -20%;
+  right: 26%;
+  width: 65px;
+  height: 150%;
+  background: linear-gradient(180deg, #FFD000 0%, #D97706 100%);
+  transform: rotate(32deg);
+  opacity: 0.92;
+  z-index: 2;
+}
+.hero-stripe-2 {
+  position: absolute;
+  bottom: -25%;
+  right: -5%;
+  width: 48%;
+  height: 95px;
+  background: #FFD000;
+  transform: rotate(-28deg);
+  z-index: 3;
+}
+@media (max-width: 1023px) {
+  .hero-yellow-wedge { width: 115%; height: 55%; clip-path: polygon(0 0, 100% 0, 100% 72%, 0% 100%); }
+  .hero-red-accent { left: 42%; width: 55%; height: 36%; }
+  .hero-stripe-1 { display: none; }
+}
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(10px) scale(0.98); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
+}
+.animate-fadeIn { animation: fadeIn 0.2s ease-out forwards; }
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: #0B0B0D; }
+::-webkit-scrollbar-thumb { background: #3F3F46; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: #FFD000; }
