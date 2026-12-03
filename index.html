@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BE TRANS — Beresetz Eksekutif Tour And Travel | Door-to-Door</title>
+  <meta name="description" content="Perjalanan nyaman, aman, dan tepat waktu bersama BE TRANS. Layanan Travel Reguler, Carter/Private, Paket Ekspres, dan Tour Wisata Door-to-Door." />
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:ital,wght@0,700;0,800;0,900;1,800;1,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <link rel="stylesheet" href="style.css" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: { brand: { yellow: '#FFD000', gold: '#F5B800', dark: '#0B0B0D', charcoal: '#16161A', gray: '#F4F5F7' } },
+          fontFamily: { sans: ['"Plus Jakarta Sans"', 'sans-serif'], display: ['"Montserrat"', 'sans-serif'] }
+        }
+      }
+    }
+  </script>
+</head>
+<body class="bg-[#F5F6F8] text-zinc-900 font-sans antialiased pb-20 md:pb-0">
+
+  <!-- TOP NAVBAR -->
+  <header class="sticky top-0 z-50 bg-[#0B0B0D]/95 backdrop-blur-md border-b border-zinc-800/80 shadow-lg">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-16 md:h-20">
+        <a href="#home" class="flex items-center shrink-0 group">
+          <img src="assets/logo-betrans.svg" alt="BE TRANS" class="h-10 md:h-12 w-auto transition-transform duration-200 group-hover:scale-105" />
+        </a>
+        <nav class="hidden lg:flex items-center space-x-1 xl:space-x-2 text-sm font-semibold">
+          <a href="#home" class="nav-pill active flex items-center gap-1.5 px-4 py-2 rounded-lg bg-brand-yellow text-zinc-950 font-bold shadow-sm transition"><i data-lucide="home" class="w-4 h-4"></i><span>Home</span></a>
+          <div class="relative group">
+            <button type="button" class="flex items-center gap-1 px-3.5 py-2 rounded-lg text-zinc-200 hover:text-brand-yellow hover:bg-zinc-900 transition"><span>Layanan</span><i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 group-hover:text-brand-yellow transition-transform group-hover:rotate-180"></i></button>
+            <div class="absolute left-0 mt-1 w-56 rounded-xl bg-zinc-950 border border-zinc-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50">
+              <a href="#layanan" onclick="selectServiceFilter('Carter / Private')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Carter / Private</a>
+              <a href="#layanan" onclick="selectServiceFilter('Travel Reguler')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Travel Reguler</a>
+              <a href="#layanan" onclick="selectServiceFilter('Paket Ekspres')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Paket Ekspres</a>
+              <a href="#layanan" onclick="selectServiceFilter('Tour Wisata')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Tour Wisata</a>
+              <a href="#layanan" onclick="selectServiceFilter('Sewa Harian')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Sewa Harian & Event</a>
+            </div>
+          </div>
+          <div class="relative group">
+            <button type="button" class="flex items-center gap-1 px-3.5 py-2 rounded-lg text-zinc-200 hover:text-brand-yellow hover:bg-zinc-900 transition"><span>Rute</span><i data-lucide="chevron-down" class="w-4 h-4 text-zinc-400 group-hover:text-brand-yellow transition-transform group-hover:rotate-180"></i></button>
+            <div class="absolute left-0 mt-1 w-60 rounded-xl bg-zinc-950 border border-zinc-800 shadow-2xl opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-200 py-2 z-50">
+              <a href="#booking-widget" onclick="presetRoute('Tasikmalaya', 'Jakarta')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Tasikmalaya ↔ Jakarta</a>
+              <a href="#booking-widget" onclick="presetRoute('Tasikmalaya', 'Bandung')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Tasikmalaya ↔ Bandung</a>
+              <a href="#booking-widget" onclick="presetRoute('Tasikmalaya', 'Bekasi')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Tasikmalaya ↔ Bekasi</a>
+              <a href="#booking-widget" onclick="presetRoute('Garut', 'Jakarta')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Garut ↔ Jakarta</a>
+              <a href="#booking-widget" onclick="presetRoute('Bandung', 'Jakarta')" class="block px-4 py-2.5 text-sm text-zinc-200 hover:bg-brand-yellow hover:text-zinc-950 font-medium">Bandung ↔ Jakarta</a>
+              <a href="#rute" class="block px-4 py-2.5 text-xs uppercase tracking-wider text-brand-yellow border-t border-zinc-800 mt-1 font-bold">Lihat Semua Rute →</a>
+            </div>
+          </div>
+          <a href="#jadwal" class="px-3.5 py-2 rounded-lg text-zinc-200 hover:text-brand-yellow hover:bg-zinc-900 transition">Jadwal Reguler</a
