@@ -1,4 +1,4 @@
-
+Script.js
 
 // BE TRANS - Logic Full Beli Tiket
 
